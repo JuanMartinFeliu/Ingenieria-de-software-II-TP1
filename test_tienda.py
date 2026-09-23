@@ -1,3 +1,4 @@
+import pytest
 from tienda import Tienda
 from producto import Producto
 
@@ -26,10 +27,8 @@ def test_buscar_producto_existente():
 
 def test_buscar_producto_no_existente():
     tienda = Tienda()
-
-    encontrado = tienda.buscar_producto("Buzo")
-
-    assert encontrado is None
+    with pytest.raises(ValueError):
+        tienda.buscar_producto("Pantalon")
 
 def test_elminiar_producto_existente():
     # Arrange
@@ -44,12 +43,22 @@ def test_elminiar_producto_existente():
     assert borrado is True
     assert p not in tienda.inventario
 
-def test_elminiar_producto_existente():
-    # Arrange
+def test_eliminar_producto_no_existente():
     tienda = Tienda()
-    
-    # Act
-    borrado = tienda.eliminar_producto("Pantalon")
-    
-    # Assert
-    assert borrado is False
+ 
+    with pytest.raises(ValueError):
+        tienda.eliminar_producto("Pantalon")
+
+def test_actualizar_precio_valido():
+    p = Producto("Remera", 5000, "Ropa")
+
+    resultado = p.actualizar_precio(6000)
+
+    assert resultado is True
+    assert p.precio == 6000
+
+def test_actualizar_precio_no_valido():
+    p = Producto("Remera", 5000, "Ropa")
+
+    with pytest.raises(ValueError):
+        p.actualizar_precio(-100)

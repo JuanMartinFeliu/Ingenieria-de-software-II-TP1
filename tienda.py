@@ -12,7 +12,7 @@ class Tienda:
             if producto.nombre == nombre:
                 return producto
 
-        return None
+        raise ValueError("No se encontró el producto")
 
     def eliminar_producto(self,nombre):
         for producto in self.inventario:
@@ -20,4 +20,4 @@ class Tienda:
                 self.inventario.remove(producto)
                 return True
 
-        return False
+        raise ValueError("El producto que intenta eliminar no existe")

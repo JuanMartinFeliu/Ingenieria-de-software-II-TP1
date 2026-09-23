@@ -41,10 +41,10 @@ pytest
 **Punto 1 — ¿Puedes identificar pruebas de unidad y de integración en la práctica que se
 realizó?**
 
-> [Respuesta acá]
+> El test "test_crear_producto" es una prueba unitaria pura, porque testea una sola clase aislada. Los tests de Tienda son pruebas de integración, puesto que Tienda internamente usa objetos Producto.
 
 **Punto 2 — ¿Podría haber escrito las pruebas primero antes de modificar el código de la
 aplicación? ¿Cómo sería el proceso de escribir primero los tests? Describe el proceso con tus
 palabras.**
 
-> [Respuesta acá]
+> Sí, se podría haber aplicado TDD (Test-Driven Development): escribir primero el test que espera la excepción (por ejemplo, que eliminar_producto lance ValueError si el producto no existe), verlo fallar porque el código todavía no la lanza, y recién después modificar el método para que la lance y el test pase. Es el ciclo Red-Green-Refactor: primero un test en rojo, después el código mínimo para ponerlo en verde, y por último refactorizar si hace falta.
