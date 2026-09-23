@@ -1,0 +1,31 @@
+# Entornos virtuales
+venv/
+env/
+.venv/
+ENV/
+
+# Cache y bytecode de Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Cache de pytest
+.pytest_cache/
+
+# Cobertura de tests
+.coverage
+htmlcov/
+*.cover
+
+# Archivos de configuración de editores
+.vscode/
+.idea/
+*.swp
+
+# Archivos del sistema operativo
+.DS_Store
+Thumbs.db
+
+# PDF
+*.pdf
