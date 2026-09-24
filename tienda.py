@@ -21,3 +21,8 @@ class Tienda:
                 return True
 
         raise ValueError("El producto que intenta eliminar no existe")
+
+    def aplicar_descuento(self, nombre, descuento): 
+        producto = self.buscar_producto(nombre)
+        precio_nuevo = producto.precio * (1 - descuento/100)
+        producto.actualizar_precio(precio_nuevo)

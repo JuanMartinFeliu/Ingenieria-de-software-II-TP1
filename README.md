@@ -37,13 +37,18 @@ pytest
 
 ### Preguntas conceptuales
 
-**Punto 1 — ¿Puedes identificar pruebas de unidad y de integración en la práctica que se
-realizó?**
+**Punto 1 — ¿Puedes identificar pruebas de unidad y de integración en la práctica que se realizó?**
 
 > El test "test_crear_producto" es una prueba unitaria pura, porque testea una sola clase aislada. Los tests de Tienda son pruebas de integración, puesto que Tienda internamente usa objetos Producto.
 
-**Punto 2 — ¿Podría haber escrito las pruebas primero antes de modificar el código de la
-aplicación? ¿Cómo sería el proceso de escribir primero los tests? Describe el proceso con tus
-palabras.**
+**Punto 2 — ¿Podría haber escrito las pruebas primero antes de modificar el código de la aplicación? ¿Cómo sería el proceso de escribir primero los tests? Describe el proceso con tus palabras.**
 
 > Sí, se podría haber aplicado TDD (Test-Driven Development): escribir primero el test que espera la excepción (por ejemplo, que eliminar_producto lance ValueError si el producto no existe), verlo fallar porque el código todavía no la lanza, y recién después modificar el método para que la lance y el test pase. Es el ciclo Red-Green-Refactor: primero un test en rojo, después el código mínimo para ponerlo en verde, y por último refactorizar si hace falta.
+
+**Punto 3.1. En lo que va del trabajo práctico, ¿puedes identificar 'Controladores' y 'Resguardos'?**
+> - **Controlador (Driver):** Son las funciones de prueba automatizadas (como `test_aplicar_descuento()` en `test_tienda.py`) ejecutadas por `pytest`. Actúan como la capa superior que invoca y estimula a la unidad bajo prueba (`Tienda`).
+> - **Resguardo (Stub):** Es el objeto simulado `Mock(spec=Producto)`. Ocupa el lugar de la dependencia hacia la clase `Producto`, respondiendo a las consultas de atributos y métodos (`actualizar_precio`) sin ejecutar la lógica real de esa clase.
+
+**Punto 3.2. ¿Qué es un “test double”? ¿Hay otros nombres para los objetos/funciones simulados?**
+> Un **Test Double** (Doble de prueba) es cualquier objeto sustituto que reemplaza a una dependencia real en una prueba de software para aislar la unidad bajo prueba y evitar acoplamientos innecesarios.
+> Otros nombres pueden ser: **Dummy, Stub, Spy, Mock** o **Fake**
