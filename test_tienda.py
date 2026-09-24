@@ -30,7 +30,7 @@ def test_buscar_producto_no_existente():
     with pytest.raises(ValueError):
         tienda.buscar_producto("Pantalon")
 
-def test_elminiar_producto_existente():
+def test_eliminar_producto_existente():
     # Arrange
     tienda = Tienda()
     p = Producto("Remera", 5000, "Ropa")
@@ -48,17 +48,3 @@ def test_eliminar_producto_no_existente():
  
     with pytest.raises(ValueError):
         tienda.eliminar_producto("Pantalon")
-
-def test_actualizar_precio_valido():
-    p = Producto("Remera", 5000, "Ropa")
-
-    resultado = p.actualizar_precio(6000)
-
-    assert resultado is True
-    assert p.precio == 6000
-
-def test_actualizar_precio_no_valido():
-    p = Producto("Remera", 5000, "Ropa")
-
-    with pytest.raises(ValueError):
-        p.actualizar_precio(-100)

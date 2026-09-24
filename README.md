@@ -1,5 +1,4 @@
-# Ingenieria-de-software-II-TP1
-Trabajo práctico n°1 de Ingeniería de Software ll
+# Ingenieria de Software II - Trabajo Práctico N°1
 
 ## Puntos 1 y 2 — Configuración inicial y pruebas básicas / Excepciones
 

@@ -4,17 +4,17 @@ class Tienda:
     def __init__(self):
         self.inventario = []
 
-    def agregar_producto(self,producto):
+    def agregar_producto(self, producto):
         self.inventario.append(producto)
 
-    def buscar_producto(self,nombre):
+    def buscar_producto(self, nombre):
         for producto in self.inventario:
             if producto.nombre == nombre:
                 return producto
 
         raise ValueError("No se encontró el producto")
 
-    def eliminar_producto(self,nombre):
+    def eliminar_producto(self, nombre):
         for producto in self.inventario:
             if producto.nombre == nombre:
                 self.inventario.remove(producto)
