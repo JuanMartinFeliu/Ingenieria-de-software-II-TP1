@@ -52,3 +52,20 @@ pytest
 **Punto 3.2. ¿Qué es un “test double”? ¿Hay otros nombres para los objetos/funciones simulados?**
 > Un **Test Double** (Doble de prueba) es cualquier objeto sustituto que reemplaza a una dependencia real en una prueba de software para aislar la unidad bajo prueba y evitar acoplamientos innecesarios.
 > Otros nombres pueden ser: **Dummy, Stub, Spy, Mock** o **Fake**
+
+
+**Punto 4.1 - Defina usando palabras propias y según la práctica realizada qué es un fixture.**
+> Un fixture provee un contexto confiable y consistente para las pruebas. Los fixtures definen los pasos y los datos que componen la fase de preparación de una prueba
+
+**Punto 4.2 - ¿Qué ventajas ve en el uso de fixtures? ¿Qué enfoque de diseño de pruebas estaríamos
+aplicando (caja negra/blanca)? **
+
+> Los fixtures tienen las siguientes ventajas:
+> - Reutlizacion: Se define el contexto una sola vez
+> - Mantenimiento: En caso de que cambie alguna clase solo se debera corregir el fixture 
+> - Legibilidad: El fixture se encarga de la preparacion del test por lo que solo queda la parte importante (Act y Assert)
+
+**4.3 - Explique los conceptos de Setup y Teardown en testing.**
+
+> Setup es todo lo que se ejecuta antes del test para dejarlo en un entorno conocido como crear objetos, etc
+> Teardown es la fase de limpieza para dejar todo como estaba, cerrar conexiones, borrar archivos, etc.
