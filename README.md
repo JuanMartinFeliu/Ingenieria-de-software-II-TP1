@@ -69,3 +69,29 @@ aplicando (caja negra/blanca)? **
 
 > Setup es todo lo que se ejecuta antes del test para dejarlo en un entorno conocido como crear objetos, etc
 > Teardown es la fase de limpieza para dejar todo como estaba, cerrar conexiones, borrar archivos, etc.
+
+
+**Punto 5.1 - ¿Realizó una prueba de cobertura completa? ¿Qué tipo de cobertura utilizó?**
+> Sí, se buscó alcanzar una cobertura completa combinando dos criterios de caja blanca: la cobertura de sentencias y la cobertura de ramas o decisiones.
+>
+> **Cobertura de sentencias:** se diseñaron casos de prueba de modo que cada línea de código de las clases `Tienda` y `Producto` se ejecute al menos una vez.
+>
+> **Cobertura de ramas o decisiones:** como la cobertura de sentencias por sí sola no garantiza que se evalúen todas las alternativas de una decisión, también se verificó que cada estructura condicional (`if`) y cada bucle se ejerciten tanto en su resultado verdadero como en el falso. 
+>
+> Para este trabajo se realizó una prueba de cobertura completa con `pytest-cov` y se obtuvo el siguinte resultado: 
+>
+> | Archivo | Sentencias | Sin cubrir | Ramas | Ramas parciales | Cobertura |
+> |---|---|---|---|---|---|
+> | `producto.py` | 10 | 0 | 2 | 0 | 100% |
+> | `tienda.py` | 33 | 0 | 12 | 0 | 100% |
+> | **Total** | **43** | **0** | **14** | **0** | **100%** |
+
+**5.2 ¿Puede describir una situación de desarrollo para este caso en donde se plantee pruebas de integración ascendente? Describa la situación.**
+
+> La integración ascendente consiste en empezar por los módulos de más abajo, los que no dependen de nadie. Después se van integrando los de arriba, que usan a los de más abajo. Como los módulos superiores todavía no existen, se prueba con drivers.
+>
+> Situación para el sistema de tienda:
+> - Se desarrolla y prueba `Producto`, que no depende de nadie.
+> - Se integra `Tienda` con objetos `Producto` reales para formar la construcción de inventario y descuentos. Se prueba los métodos, verificando que `Tienda` actualice correctamente los precios de los productos.
+> - Se integra la construcción del carrito (`agregar_al_carrito` y `calcular_total_carrito`), que depende del inventario. Se prueba que el total contemple los descuentos aplicados y que se detecte un producto eliminado del inventario.
+> - Finalmente, se eliminan los drivers y se integra el conjunto con el módulo superior.

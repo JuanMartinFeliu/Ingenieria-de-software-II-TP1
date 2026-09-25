@@ -3,6 +3,7 @@ from producto import Producto
 class Tienda:
     def __init__(self):
         self.inventario = []
+        self.carrito = []
 
     def agregar_producto(self, producto):
         self.inventario.append(producto)
@@ -26,3 +27,18 @@ class Tienda:
         producto = self.buscar_producto(nombre)
         precio_nuevo = producto.precio * (1 - descuento/100)
         producto.actualizar_precio(precio_nuevo)
+
+    def agregar_al_carrito(self, nombre):
+        self.buscar_producto(nombre)
+        self.carrito.append(nombre)
+
+    def calcular_total_carrito(self, carrito=None):
+        if carrito is None:
+            carrito = self.carrito
+
+        total = 0
+        for nombre in carrito:
+            producto = self.buscar_producto(nombre)
+            total += producto.precio
+
+        return total
